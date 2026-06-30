@@ -20,7 +20,7 @@
 
 ### 环境要求
 
-- Python 3.8+
+- Python 3.11+
 - 支持的操作系统: macOS, Linux, Windows
 
 ### 安装依赖

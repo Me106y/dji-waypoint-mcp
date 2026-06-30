@@ -418,8 +418,7 @@ class KMZGenerationTool(BaseTool, ValidationMixin):
                 "properties": {
                     "flight_plan": {
                         "type": "object",
-                        "description": "Complete flight plan data including mission config and waypoints",
-                        "required": True
+                        "description": "Complete flight plan data including mission config and waypoints"
                     },
                     "output_filename": {
                         "type": "string",
@@ -568,20 +567,22 @@ class KMZGenerationTool(BaseTool, ValidationMixin):
         
         # Create KMZ file (ZIP archive)
         with zipfile.ZipFile(output_path, 'w', zipfile.ZIP_DEFLATED) as kmz_file:
+            # DJI WPML package layout expects mission files under wpmz/
+            kmz_file.writestr('wpmz/', '')
             
             # Generate and add waylines.wpml (execution file)
             waylines_content = self.wpml_generator.generate_waylines_wpml(flight_plan, flight_path)
-            kmz_file.writestr('waylines.wpml', waylines_content)
+            kmz_file.writestr('wpmz/waylines.wpml', waylines_content)
             
             # Generate and add template.kml if requested
             if include_template:
                 template_content = self.wpml_generator.generate_template_kml(flight_plan, flight_path)
-                kmz_file.writestr('template.kml', template_content)
+                kmz_file.writestr('wpmz/template.kml', template_content)
             
             # Add resource directory if requested
             if include_resources:
                 # Create empty res directory
-                kmz_file.writestr('res/', '')
+                kmz_file.writestr('wpmz/res/', '')
         
         self.logger.info(f"KMZ file generated: {output_path}")
         return output_path

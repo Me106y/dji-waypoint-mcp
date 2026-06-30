@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional, Sequence
 from mcp.server import Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
+from mcp.server.lowlevel.server import NotificationOptions
 from mcp.types import (
     CallToolRequest,
     CallToolResult,
@@ -75,6 +76,7 @@ class DJIWaypointMCPServer:
                 
                 # Execute the tool
                 result = await tool_handler.execute(validated_args)
+                is_error = bool(result.get("error")) or result.get("success") is False
                 
                 # Format the response
                 return CallToolResult(
@@ -84,7 +86,7 @@ class DJIWaypointMCPServer:
                             text=result.get("message", "Tool executed successfully")
                         )
                     ],
-                    isError=result.get("error", False)
+                    isError=is_error
                 )
                 
             except Exception as e:
@@ -180,7 +182,7 @@ class DJIWaypointMCPServer:
                     server_name=settings.server_name,
                     server_version=settings.server_version,
                     capabilities=self.server.get_capabilities(
-                        notification_options=None,
+                        notification_options=NotificationOptions(),
                         experimental_capabilities=None,
                     ),
                 ),

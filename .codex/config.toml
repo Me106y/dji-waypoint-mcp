@@ -1,0 +1,10 @@
+[mcp_servers.dji_waypoint_mcp]
+command = "/Users/Zhuanz/Desktop/dji-waypoint-mcp/.venv311/bin/python"
+args = ["-m", "dji_waypoint_mcp.server"]
+cwd = "/Users/Zhuanz/Desktop/dji-waypoint-mcp/src"
+startup_timeout_sec = 60
+
+[mcp_servers.dji_waypoint_mcp.env]
+PYTHONPATH = "/Users/Zhuanz/Desktop/dji-waypoint-mcp/src"
+OUTPUT_DIR = "/Users/Zhuanz/Desktop/dji-waypoint-mcp/output"
+TEMP_DIR = "/Users/Zhuanz/Desktop/dji-waypoint-mcp/temp"
